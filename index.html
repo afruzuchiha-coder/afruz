@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biznes Katalog & Daromad Kuzatuvchisi</title>
+  <meta name="description" content="Mahalliy bizneslar katalogi, ish izlovchilar uchun qulay imkoniyatlar va daromad kuzatuvchisi — responsive, Tailwind CSS, dark/light rejim." />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config: enable dark mode class
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          boxShadow: {
+            soft: '0 2px 30px rgba(0,0,0,0.08)'
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Favicons (minimal set; replace with your own if needed) -->
+  <link rel="icon" href="https://fav.farm/📈" />
+  <link rel="apple-touch-icon" href="https://fav.farm/🏦" />
+
+  <style>
+    /* Smooth collapse for mobile menu */
+    .collapse-enter { max-height: 0; }
+    .collapse-enter-active { max-height: 500px; transition: max-height .3s ease; }
+    .collapse-leave { max-height: 500px; }
+    .collapse-leave-active { max-height: 0; transition: max-height .3s ease; }
+  </style>
+</head>
+<body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 selection:bg-indigo-200/60 dark:selection:bg-indigo-400/30">
+  <!-- =================== NAVBAR =================== -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/60 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Left: Brand -->
+        <a href="#" class="flex items-center gap-2 group">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-soft">
+            <!-- check mark (galochka) inside the brand -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6">
+              <path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1119.5 0 9.75 9.75 0 01-19.5 0zm14.03-2.28a.75.75 0 10-1.06-1.06l-4.72 4.72-1.69-1.69a.75.75 0 10-1.06 1.06l2.22 2.22c.3.3.79.3 1.09 0l5.22-5.25z" clip-rule="evenodd" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-sm -mb-1 tracking-wide text-slate-500 dark:text-slate-400">Verified</p>
+            <p class="text-lg font-semibold">Biznes Katalog</p>
+          </div>
+        </a>
+
+        <!-- Center: Nav links -->
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#katalog" class="hover:text-indigo-600 dark:hover:text-indigo-400">Katalog</a>
+          <a href="#daromad" class="hover:text-indigo-600 dark:hover:text-indigo-400">Daromad kuzatuvchisi</a>
+          <a href="#ishlar" class="hover:text-indigo-600 dark:hover:text-indigo-400">Ishlar</a>
+          <a href="#kontakt" class="hover:text-indigo-600 dark:hover:text-indigo-400">Aloqa</a>
+        </nav>
+
+        <!-- Right: Search + Theme toggle -->
+        <div class="flex items-center gap-2">
+          <div class="relative hidden sm:block">
+            <input id="q" type="search" placeholder="Qidirish..."
+              class="peer w-44 md:w-56 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500/50" />
+            <svg class="pointer-events-none absolute right-3 top-2.5 h-5 w-5 text-slate-400 peer-focus:text-slate-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+            </svg>
+          </div>
+
+          <!-- Theme toggle (kun/tun) -->
+          <button id="themeToggle" class="ml-1 inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-900" aria-label="Tema almashtirish">
+            <span class="hidden sm:inline" id="themeLabel">Tun</span>
+            <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18a6 6 0 100-12 6 6 0 000 12zM12 2.25a.75.75 0 01.75.75V5a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zm0 16.5a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-1.5a.75.75 0 01.75-.75zm9-6a.75.75 0 01-.75.75H18a.75.75 0 010-1.5h2.25a.75.75 0 01.75.75zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zm12.728-6.728a.75.75 0 011.06 1.06l-1.06 1.061a.75.75 0 11-1.06-1.061l1.06-1.06zM6.272 17.728a.75.75 0 011.06 0l1.06 1.06a.75.75 0 01-1.06 1.061l-1.06-1.06a.75.75 0 010-1.061zM17.728 17.728a.75.75 0 010 1.061l-1.06 1.06a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0zM7.332 5.332a.75.75 0 011.06-1.06l1.06 1.06a.75.75 0 11-1.06 1.061l-1.06-1.061z"/></svg>
+            <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1111.21 3c.2 0 .4.01.6.03a.75.75 0 01.36 1.35A7.5 7.5 0 1020.62 11a.75.75 0 011.35-.36c.02.2.03.4.03.6z"/></svg>
+          </button>
+
+          <!-- Mobile menu button -->
+          <button id="menuBtn" class="md:hidden ml-1 inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-800 p-2" aria-label="Menyuni ochish">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile menu content -->
+      <div id="mobileMenu" class="hidden md:hidden overflow-hidden">
+        <div class="py-3 flex flex-col gap-3">
+          <a href="#katalog" class="px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900">Katalog</a>
+          <a href="#daromad" class="px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900">Daromad kuzatuvchisi</a>
+          <a href="#ishlar" class="px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900">Ishlar</a>
+          <a href="#kontakt" class="px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900">Aloqa</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================== HERO / BIZNES KATALOGI RASMI =================== -->
+  <section id="katalog" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-bold leading-tight">Mahalliy Biznes Katalogi</h1>
+          <p class="mt-4 text-slate-600 dark:text-slate-400">Atrofdagi do‘konlar, xizmatlar va startaplarga oid ma’lumotlar. Kategoriyalar, reyting, ish vaqti va kontaktlarni tez toping.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <span class="px-3 py-1 rounded-full bg-indigo-600/10 text-indigo-700 dark:text-indigo-300 text-sm">#katalog</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 text-sm">#qo‘llab-quvvatlash</span>
+            <span class="px-3 py-1 rounded-full bg-amber-600/10 text-amber-700 dark:text-amber-300 text-sm">#o‘sish</span>
+          </div>
+        </div>
+        <div class="relative">
+          <!-- Biznesga oid rasm (URL manzildan) -->
+          <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600&auto=format&fit=crop" alt="Biznes ofis va hamkorlik" class="rounded-2xl shadow-soft w-full object-cover h-72 sm:h-96">
+          <!-- Rasm atrofida o‘sish/aksiya badge'lari -->
+          <div class="absolute -left-3 -top-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 shadow-soft">
+            <p class="text-xs text-slate-500">Aksiya</p>
+            <p class="font-semibold">-15% xizmat</p>
+          </div>
+          <div class="absolute -right-4 top-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 shadow-soft">
+            <p class="text-xs text-slate-500">O‘sish</p>
+            <p class="font-semibold text-emerald-600">+24%</p>
+          </div>
+          <div class="absolute left-6 -bottom-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 shadow-soft">
+            <p class="text-xs text-slate-500">Yangi mijozlar</p>
+            <p class="font-semibold">1,240 / oy</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== DAROMAD KUZATUVCHISI (6 ta card) =================== -->
+  <section id="daromad" class="py-12 border-t border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold">Shaxsiy Daromad Kuzatuvchisi</h2>
+          <p class="mt-2 text-slate-600 dark:text-slate-400">Loyihalar, to‘lovlar va hisobotlarni real vaqtda monitoring qiling.</p>
+        </div>
+        <span class="text-xs text-slate-500">*Namoyish maqsadida — moliyaviy maslahat emas</span>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 6 cards -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white dark:bg-slate-950 shadow-soft">
+          <p class="text-sm text-slate-500">Oylik tushum</p>
+          <p class="mt-2 text-2xl font-semibold" id="revMonth">—</p>
+          <p class="mt-1 text-emerald-600" id="revMonthChange">—</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white dark:bg-slate-950 shadow-soft">
+          <p class="text-sm text-slate-500">Yillik tushum</p>
+          <p class="mt-2 text-2xl font-semibold" id="revYear">—</p>
+          <p class="mt-1 text-emerald-600" id="revYearChange">—</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white dark:bg-slate-950 shadow-soft">
+          <p class="text-sm text-slate-500">Chegirmalar</p>
+          <p class="mt-2 text-2xl font-semibold" id="discounts">—</p>
+          <p class="mt-1 text-amber-600">Aktsiyalar faol</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white dark:bg-slate-950 shadow-soft">
+          <p class="text-sm text-slate-500">To‘lanmagan hisoblar</p>
+          <p class="mt-2 text-2xl font-semibold" id="unpaid">—</p>
+          <p class="mt-1 text-rose-600" id="unpaidChange">—</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white dark:bg-slate-950 shadow-soft">
+          <p class="text-sm text-slate-500">Faol loyihalar</p>
+          <p class="mt-2 text-2xl font-semibold" id="activeProjects">—</p>
+          <p class="mt-1 text-slate-500">Yangi: <span id="newProjects">—</span></p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white dark:bg-slate-950 shadow-soft">
+          <p class="text-sm text-slate-500">Foyda marjasi</p>
+          <p class="mt-2 text-2xl font-semibold" id="margin">—</p>
+          <p class="mt-1 text-emerald-600" id="marginChange">—</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== KATEGORIYALAR + ISH IZLOVCHILAR =================== -->
+  <section id="ishlar" class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-8 items-start">
+        <!-- Kategoriyalar -->
+        <div class="lg:col-span-2">
+          <h3 class="text-xl sm:text-2xl font-bold">Turli Kategoriyalar</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-400">Restoranlar, IT xizmatlari, ta’lim, transport, tibbiyot va boshqalar.</p>
+          <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            <!-- sample category cards -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 hover:-translate-y-0.5 transition-transform">
+              <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1200&auto=format&fit=crop" alt="Restoran" class="rounded-lg h-24 w-full object-cover mb-3">
+              <p class="font-medium">Restoran</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 hover:-translate-y-0.5 transition-transform">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="IT Xizmat" class="rounded-lg h-24 w-full object-cover mb-3">
+              <p class="font-medium">IT xizmatlari</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 hover:-translate-y-0.5 transition-transform">
+              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop" alt="Ta’lim" class="rounded-lg h-24 w-full object-cover mb-3">
+              <p class="font-medium">Ta’lim</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 hover:-translate-y-0.5 transition-transform">
+              <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop" alt="Transport" class="rounded-lg h-24 w-full object-cover mb-3">
+              <p class="font-medium">Transport</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 hover:-translate-y-0.5 transition-transform">
+              <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1200&auto=format&fit=crop" alt="Tibbiyot" class="rounded-lg h-24 w-full object-cover mb-3">
+              <p class="font-medium">Tibbiyot</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 hover:-translate-y-0.5 transition-transform">
+              <img src="https://images.unsplash.com/photo-1554774853-b415df9eeb92?q=80&w=1200&auto=format&fit=crop" alt="Moliyaviy" class="rounded-lg h-24 w-full object-cover mb-3">
+              <p class="font-medium">Moliyaviy</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 hover:-translate-y-0.5 transition-transform">
+              <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop" alt="Savdo" class="rounded-lg h-24 w-full object-cover mb-3">
+              <p class="font-medium">Savdo</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 hover:-translate-y-0.5 transition-transform">
+              <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="Konsalting" class="rounded-lg h-24 w-full object-cover mb-3">
+              <p class="font-medium">Konsalting</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ish izlovchilar uchun qulay bitta karta (ramkali) + hisobchilar uchun grafik harakat -->
+        <div class="space-y-6">
+          <div class="rounded-2xl border-2 border-dashed border-indigo-300 dark:border-indigo-700 p-6 bg-indigo-50/50 dark:bg-indigo-900/20">
+            <p class="text-sm text-indigo-600 dark:text-indigo-300">Ish izlovchilar uchun</p>
+            <h4 class="mt-2 text-xl font-semibold">Bir klikda ariza yuboring</h4>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">Profilingizni yuklang, mos ishlarni avtomatik tavsiya qilamiz.</p>
+            <button class="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 text-white px-4 py-2 hover:bg-indigo-500">
+              Profil yaratish
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 4.5L21 12l-7.5 7.5v-4.5H3v-6h10.5V4.5z"/></svg>
+            </button>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-950 shadow-soft">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-sm text-slate-500">Hisobchilar uchun aksiyalar</p>
+                <h4 class="text-xl font-semibold">Birja ko‘rsatkichlari</h4>
+              </div>
+              <span class="text-xs text-slate-500">Demo</span>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-3 text-sm">
+              <!-- up/down boxes generated via JS too -->
+              <div class="rounded-xl p-3 border border-slate-200 dark:border-slate-800 bg-emerald-50/50 dark:bg-emerald-900/20">
+                <p class="text-slate-500">UZS-IT</p>
+                <p id="stock1" class="mt-1 font-semibold">—</p>
+              </div>
+              <div class="rounded-xl p-3 border border-slate-200 dark:border-slate-800 bg-rose-50/50 dark:bg-rose-900/20">
+                <p class="text-slate-500">UZS-FIN</p>
+                <p id="stock2" class="mt-1 font-semibold">—</p>
+              </div>
+              <div class="rounded-xl p-3 border border-slate-200 dark:border-slate-800 bg-amber-50/50 dark:bg-amber-900/20">
+                <p class="text-slate-500">UZS-RET</p>
+                <p id="stock3" class="mt-1 font-semibold">—</p>
+              </div>
+            </div>
+            <p class="mt-3 text-xs text-slate-500">Ko‘rsatilgan ma’lumotlar sinov maqsadida. Real vaqtli birja API ulanmagan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== FOOTER =================== -->
+  <footer id="kontakt" class="border-t border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <h5 class="text-lg font-semibold">Shaxsiy ma’lumotlar</h5>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Ism: <span class="font-medium">Afruz</span><br> E-mail: example@mail.com<br> Manzil: Uzbekistan</p>
+        </div>
+        <div>
+          <h5 class="text-lg font-semibold">Havolalar</h5>
+          <ul class="mt-2 space-y-2 text-sm">
+            <li><a href="#katalog" class="hover:text-indigo-600 dark:hover:text-indigo-400">Katalog</a></li>
+            <li><a href="#daromad" class="hover:text-indigo-600 dark:hover:text-indigo-400">Daromad</a></li>
+            <li><a href="#ishlar" class="hover:text-indigo-600 dark:hover:text-indigo-400">Ishlar</a></li>
+            <li><a href="#" class="hover:text-indigo-600 dark:hover:text-indigo-400">Maxfiylik siyosati</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-lg font-semibold">Tarmoqlar</h5>
+          <div class="mt-2 flex items-center gap-3">
+            <!-- Simple social favicons via fav.farm -->
+            <a aria-label="Telegram" href="https://t.me" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900"><img alt="tg" src="https://fav.farm/✈️" class="h-5 w-5"/></a>
+            <a aria-label="Instagram" href="https://instagram.com" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900"><img alt="ig" src="https://fav.farm/📷" class="h-5 w-5"/></a>
+            <a aria-label="Twitter" href="https://x.com" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900"><img alt="x" src="https://fav.farm/𝕏" class="h-5 w-5"/></a>
+            <a aria-label="GitHub" href="https://github.com" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900"><img alt="gh" src="https://fav.farm/🐙" class="h-5 w-5"/></a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© <span id="year">2025</span> Biznes Katalog — namoyish loyiha. *Moliyaviy maslahat emas.*</p>
+        <p>Qoidalarga mos: UI/UX, funksionallik, responsivlik va toza kod tamoyillari.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================== APP JS =================== -->
+  <script>
+    // ======== Theme (dark/light) with persistence ========
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function setTheme(mode){
+      if(mode === 'dark'){
+        root.classList.add('dark');
+        themeLabel.textContent = 'Kun';
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        root.classList.remove('dark');
+        themeLabel.textContent = 'Tun';
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+        localStorage.setItem('theme', 'light');
+      }
+    }
+
+    // Init: system or stored
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme){
+      setTheme(savedTheme);
+    } else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+      setTheme('dark');
+    } else {
+      setTheme('light');
+    }
+
+    themeToggle.addEventListener('click', ()=>{
+      const isDark = root.classList.contains('dark');
+      setTheme(isDark ? 'light' : 'dark');
+    });
+
+    // ======== Mobile menu toggle ========
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // ======== Mock finance & tracker data (for demo only) ========
+    function rand(min, max){ return Math.floor(Math.random()*(max-min+1))+min }
+
+    function formatUZS(n){
+      return new Intl.NumberFormat('uz-UZ', { style:'currency', currency:'UZS', maximumFractionDigits:0 }).format(n)
+    }
+
+    // Fill tracker cards
+    const month = rand(120_000_000, 280_000_000);
+    const monthChange = rand(1, 15);
+    const year = month * 10 + rand(100_000_000, 900_000_000);
+    const yearChange = rand(5, 35);
+    const disc = rand(3_000_000, 20_000_000);
+    const unpaid = rand(2_000_000, 40_000_000);
+    const unpaidChangeVal = rand(-15, 10);
+    const projects = rand(4, 16);
+    const newProj = rand(1, 4);
+    const margin = rand(18, 42);
+    const marginChangeVal = rand(-5, 9);
+
+    document.getElementById('revMonth').textContent = formatUZS(month);
+    document.getElementById('revMonthChange').textContent = `+${monthChange}% oy/oy`;
+    document.getElementById('revYear').textContent = formatUZS(year);
+    document.getElementById('revYearChange').textContent = `+${yearChange}% yil/yil`;
+    document.getElementById('discounts').textContent = formatUZS(disc);
+    document.getElementById('unpaid').textContent = formatUZS(unpaid);
+    const upColor = unpaidChangeVal < 0 ? 'text-emerald-600' : 'text-rose-600';
+    const elUnpaidChange = document.getElementById('unpaidChange');
+    elUnpaidChange.textContent = `${unpaidChangeVal}%`;
+    elUnpaidChange.classList.add(upColor);
+    document.getElementById('activeProjects').textContent = projects;
+    document.getElementById('newProjects').textContent = `+${newProj}`;
+    document.getElementById('margin').textContent = margin + '%';
+    const elMarginChange = document.getElementById('marginChange');
+    elMarginChange.textContent = `${marginChangeVal >= 0 ? '+' : ''}${marginChangeVal}%`; 
+    elMarginChange.classList.add(marginChangeVal >= 0 ? 'text-emerald-600' : 'text-rose-600');
+
+    // Mock stock tiles (demo only, NOT real-time)
+    function stockString(){
+      const base = rand(80, 140);
+      const chg = (Math.random()*4 - 2).toFixed(2); // -2% .. +2%
+      const arrow = chg >= 0 ? '▲' : '▼';
+      return `${base}.${rand(10,99)}  ${arrow} ${chg}%`;
+    }
+    document.getElementById('stock1').textContent = stockString();
+    document.getElementById('stock2').textContent = stockString();
+    document.getElementById('stock3').textContent = stockString();
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
